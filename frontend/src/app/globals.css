@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --radius-4xl: 2rem;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-glow: 0 10px 40px -10px rgb(13 148 136 / 0.45);
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f4f8f8;
+  --surface: #ffffff;
+  --surface-2: #f1f3f9;
+  --border: #e6e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #071214;
+  --surface: #0d1c1f;
+  --surface-2: #132a2e;
+  --border: #1d3a3f;
+  --text: #e6f4f2;
+  --muted: #8fb3af;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--text); }
+::selection { background: rgb(13 148 136 / 0.25); }
+
+.bg-grid {
+  background-image: linear-gradient(to right, rgb(13 148 136 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(13 148 136 / 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.glass {
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0, color-mix(in oklab, var(--surface-2) 60%, white) 80px, var(--surface-2) 160px);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+}
+
+.prose-lesson p { margin: 0 0 1rem; line-height: 1.9; }
+.scrollbar-thin { scrollbar-width: thin; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
